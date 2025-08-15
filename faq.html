@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FAQ - Mikayla Ungwyn</title>
+<style>
+
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-decoration: none;
+      scroll-behavior: smooth;
+      font-family: "Poppins";
+  }
+  :root{
+      --bg-color: #080808;
+      --second-bg-color: #101010;
+      --text-color: white;
+      --main-color: #ea580c;
+  }
+  html{
+      font-size: 60%;
+      overflow-x: hidden;
+  }
+  body{
+      background: var(--bg-color);
+      color: var(--text-color);
+  }
+  .header{
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 4rem 15%;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;    
+  }
+  #menu-icon{
+      font-size: 3.5rem;
+      color: var(--main-color);
+      display: none;
+  }
+  .logo{
+      font-size: 3rem;
+      color: var(--text-color);
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+  }
+  .logo:hover{
+      transform: scale(1.1);
+  }
+  span{
+      background: linear-gradient(
+          270deg,
+          #DF8580 10%,
+          #ff1d15 100%
+      );
+      background-clip: text;
+      color: transparent;
+  }
+  .navbar a{
+      font-size: 1.8rem;
+      color: var(--text-color);
+      margin-left: 4rem;
+      font-weight: 500;
+      transition: 0.3s ease-in-out;
+      border-bottom: 3px solid transparent;
+  }
+  .navbar a:hover{
+      color: var(--main-color);
+      border-bottom: 3px solid var(--main-color);
+  }
+  .gradient-btn{
+      font-size: 1.8rem;
+      padding: 1rem 2.5rem;
+      border-radius: 3rem;
+      background: linear-gradient(
+          270deg,
+          #DF8580 10%,
+          #ff1d15 100%
+      );
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+      color: white;
+      border: none;
+      text-wrap: nowrap;
+      display: inline-block;
+      text-align: center;
+      margin: 2rem 0;
+  }
+  .gradient-btn:hover{
+      transform: scale(1.05);
+  }
+
+  section {
+      min-height: 100vh;
+      padding: 10rem 15%;
+  }
+
+  .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+  }
+  .faq-container h2 {
+      font-size: 5rem;
+      margin-bottom: 3rem;
+      text-align: center;
+  }
+  .faq-container h2 span {
+      background: linear-gradient(
+          270deg,
+          #DF8580 10%,
+          #ff1d15 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+  }
+  .faq-item {
+      background: var(--second-bg-color);
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(234, 88, 12, 0.4);
+      transition: box-shadow 0.3s ease;
+      cursor: pointer;
+      animation: fadeInUp 0.6s ease forwards;
+  }
+  .faq-item:hover {
+      box-shadow: 0 0 30px var(--main-color);
+  }
+  .faq-question {
+      padding: 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+      position: relative;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--main-color);
+  }
+  .faq-question::after {
+      content: '+';
+      font-size: 2.5rem;
+      transition: transform 0.3s ease;
+  }
+  .faq-item.active .faq-question::after {
+      content: '-';
+      transform: rotate(180deg);
+  }
+  .faq-answer {
+      max-height: 0;
+      padding: 0 2rem;
+      font-size: 1.6rem;
+      line-height: 1.6;
+      color: var(--text-color);
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+  .faq-item.active .faq-answer {
+      max-height: 200px;
+      padding: 2rem;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+      0% {
+          opacity: 0;
+          transform: translateY(20px);
+      }
+      100% {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+  /* Butterfly Animation Styles */
+        .butterfly-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.8;
+            animation: fly 15s infinite linear;
+        }
+
+        .butterfly.large {
+            width: 80px;
+            height: 80px;
+        }
+
+        .butterfly.small {
+            width: 40px;
+            height: 40px;
+        }
+
+        .butterfly svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateX(-100px) translateY(50vh) rotate(0deg);
+            }
+            25% {
+                transform: translateX(25vw) translateY(20vh) rotate(90deg);
+            }
+            50% {
+                transform: translateX(50vw) translateY(70vh) rotate(180deg);
+            }
+            75% {
+                transform: translateX(75vw) translateY(30vh) rotate(270deg);
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(50vh) rotate(360deg);
+            }
+        }
+
+        @keyframes flutter {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(0.8); }
+        }
+
+        .butterfly svg {
+            animation: flutter 0.5s infinite alternate ease-in-out;
+        }
+
+        /* Different flight paths */
+        .butterfly:nth-child(2) {
+            animation-delay: -3s;
+            animation-duration: 18s;
+        }
+
+        .butterfly:nth-child(3) {
+            animation-delay: -6s;
+            animation-duration: 20s;
+        }
+
+        .butterfly:nth-child(4) {
+            animation-delay: -9s;
+            animation-duration: 16s;
+        }
+
+        .butterfly:nth-child(5) {
+            animation-delay: -12s;
+            animation-duration: 22s;
+        }
+
+        .butterfly:nth-child(6) {
+            animation-delay: -15s;
+            animation-duration: 14s;
+        }
+/* Reduce butterfly size on mobile */
+            .butterfly {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .butterfly.large {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .butterfly.small {
+                width: 30px;
+                height: 30px;
+            }
+
+
+</style>
+</head>
+<body>
+    <!-- Butterfly Animation Container -->
+    <div class="butterfly-container">
+        <div class="butterfly large">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <!-- Butterfly body -->
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <!-- Left wings -->
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#FF69B4" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#FF1493" opacity="0.8"/>
+                    <!-- Right wings -->
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#FF69B4" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#FF1493" opacity="0.8"/>
+                    <!-- Wing patterns -->
+                    <circle cx="-10" cy="-5" r="3" fill="#FFB6C1"/>
+                    <circle cx="10" cy="-5" r="3" fill="#FFB6C1"/>
+                    <circle cx="-8" cy="5" r="2" fill="#DA70D6"/>
+                    <circle cx="8" cy="5" r="2" fill="#DA70D6"/>
+                    <!-- Antennae -->
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#9370DB" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#4169E1" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#9370DB" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#4169E1" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#E6E6FA"/>
+                    <circle cx="10" cy="-5" r="3" fill="#E6E6FA"/>
+                    <circle cx="-8" cy="5" r="2" fill="#B0C4DE"/>
+                    <circle cx="8" cy="5" r="2" fill="#B0C4DE"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly small">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#FFD700" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#FFA500" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#FFD700" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#FFA500" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#FFFFE0"/>
+                    <circle cx="10" cy="-5" r="3" fill="#FFFFE0"/>
+                    <circle cx="-8" cy="5" r="2" fill="#F0E68C"/>
+                    <circle cx="8" cy="5" r="2" fill="#F0E68C"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly large">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#00CED1" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#20B2AA" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#00CED1" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#20B2AA" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#E0FFFF"/>
+                    <circle cx="10" cy="-5" r="3" fill="#E0FFFF"/>
+                    <circle cx="-8" cy="5" r="2" fill="#AFEEEE"/>
+                    <circle cx="8" cy="5" r="2" fill="#AFEEEE"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#32CD32" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#228B22" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#32CD32" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#228B22" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#F0FFF0"/>
+                    <circle cx="10" cy="-5" r="3" fill="#F0FFF0"/>
+                    <circle cx="-8" cy="5" r="2" fill="#98FB98"/>
+                    <circle cx="8" cy="5" r="2" fill="#98FB98"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly small">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#FF6347" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#DC143C" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#FF6347" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#DC143C" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#FFF5EE"/>
+                    <circle cx="10" cy="-5" r="3" fill="#FFF5EE"/>
+                    <circle cx="-8" cy="5" r="2" fill="#FFB6C1"/>
+                    <circle cx="8" cy="5" r="2" fill="#FFB6C1"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+
+  <div style="text-align: center; margin: 3rem 0;">
+    <a href="index.html" class="gradient-btn">← Back to Home</a>
+  </div>
+
+  <section class="faq-container">
+    <h2 class="heading">Frequently Asked <span>Questions</span></h2>
+
+    <div class="faq-item">
+      <div class="faq-question">What services do you offer?</div>
+      <div class="faq-answer">
+        I specialize in UI/UX design, web development, and software engineering, helping clients bring their ideas to life.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">How can I contact you?</div>
+      <div class="faq-answer">
+        You can reach me via the contact form on the website or email me directly at <a href="mailto:ungwynkayla@icloud.com" style="color: var(--main-color);">ungwynkayla@icloud.com</a>.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Do you work on freelance projects?</div>
+      <div class="faq-answer">
+        Yes! I take on freelance projects and love collaborating with new clients. Feel free to contact me for details.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">What technologies do you specialize in?</div>
+      <div class="faq-answer">
+        My expertise includes JavaScript, React, Node.js, CSS3, and other modern web technologies.
+      </div>
+    </div>
+
+  </section>
+
+<script>
+  // FAQ accordion toggle
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    item.querySelector('.faq-question').addEventListener('click', () => {
+      item.classList.toggle('active');
+      // Close others
+      faqItems.forEach(otherItem => {
+        if (otherItem !== item) otherItem.classList.remove('active');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>More Projects</title>
+  <style>
+    /* --- Reset and base styles --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-decoration: none;
+      scroll-behavior: smooth;
+      font-family: "Poppins", sans-serif;
+    }
+    :root {
+      --bg-color: #080808;
+      --second-bg-color: #101010;
+      --text-color: white;
+      --main-color: #ea580c;
+    }
+    html {
+      font-size: 60%;
+      overflow-x: hidden;
+    }
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      padding-top: 8rem; /* For fixed header spacing */
+    }
+
+    /* --- Header --- */
+    .header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 2rem 10%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 0 15px var(--main-color);
+    }
+    .logo {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: transform 0.3s ease-in-out;
+    }
+    .logo:hover {
+      transform: scale(1.1);
+    }
+    .logo span {
+      background: linear-gradient(270deg, #df8580 10%, #ff1d15 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .navbar a {
+      color: var(--text-color);
+      margin-left: 3rem;
+      font-size: 1.8rem;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: color 0.3s ease, border-bottom 0.3s ease;
+    }
+    .navbar a:hover,
+    .navbar a.active {
+      color: var(--main-color);
+      border-bottom: 3px solid var(--main-color);
+    }
+
+    /* --- Projects Section --- */
+    section.projects {
+      padding: 5rem 10%;
+      background-color: var(--second-bg-color);
+      min-height: 100vh;
+    }
+    section.projects .heading {
+      text-align: center;
+      font-size: 5rem;
+      margin-bottom: 4rem;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .projects-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+
+    .project-card {
+      background-color: var(--bg-color);
+      border: 2px solid var(--main-color);
+      border-radius: 3rem;
+      box-shadow: 0 0 5px var(--main-color);
+      padding: 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      height: 450px;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      box-shadow:
+        0 0 25px var(--main-color),
+        0 0 50px var(--main-color);
+      transform: scale(1.02);
+    }
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      border-radius: 2em;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .project-card h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--main-color);
+    }
+    .project-card p {
+      font-size: 1.4rem;
+      color: var(--text-color);
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .project-card .btn {
+      background-color: var(--main-color);
+      border: none;
+      color: black;
+      padding: 1rem 2rem;
+      border-radius: 3rem;
+      font-size: 1.6rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      text-align: center;
+      user-select: none;
+    }
+    .project-card .btn:hover {
+      background-color: #ff7923;
+      transform: scale(1.05);
+      box-shadow:
+        0 0 15px #ff7923,
+        0 0 25px #ff7923;
+    }
+
+    /* --- Back Button --- */
+    .more-projects-btn {
+      text-align: center;
+      margin-top: 4rem;
+    }
+    .more-projects-btn .btn {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background-color: var(--main-color);
+      color: black;
+      border-radius: 3rem;
+      font-size: 1.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .more-projects-btn .btn:hover {
+      background-color: #ff7923;
+      transform: scale(1.05);
+      box-shadow:
+        0 0 15px #ff7923,
+        0 0 25px #ff7923;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        padding: 1.5rem 5%;
+      }
+      .navbar a {
+        font-size: 1.4rem;
+        margin-left: 1.5rem;
+      }
+      section.projects {
+        padding: 4rem 5%;
+      }
+      section.projects .heading {
+        font-size: 3.5rem;
+        margin-bottom: 3rem;
+      }
+      .project-card {
+        height: auto;
+      }
+      .project-card img {
+        height: 180px;
+      }
+    }
+     /* Butterfly Animation Styles */
+        .butterfly-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.8;
+            animation: fly 15s infinite linear;
+        }
+
+        .butterfly.large {
+            width: 80px;
+            height: 80px;
+        }
+
+        .butterfly.small {
+            width: 40px;
+            height: 40px;
+        }
+
+        .butterfly svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateX(-100px) translateY(50vh) rotate(0deg);
+            }
+            25% {
+                transform: translateX(25vw) translateY(20vh) rotate(90deg);
+            }
+            50% {
+                transform: translateX(50vw) translateY(70vh) rotate(180deg);
+            }
+            75% {
+                transform: translateX(75vw) translateY(30vh) rotate(270deg);
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(50vh) rotate(360deg);
+            }
+        }
+
+        @keyframes flutter {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(0.8); }
+        }
+
+        .butterfly svg {
+            animation: flutter 0.5s infinite alternate ease-in-out;
+        }
+
+        /* Different flight paths */
+        .butterfly:nth-child(2) {
+            animation-delay: -3s;
+            animation-duration: 18s;
+        }
+
+        .butterfly:nth-child(3) {
+            animation-delay: -6s;
+            animation-duration: 20s;
+        }
+
+        .butterfly:nth-child(4) {
+            animation-delay: -9s;
+            animation-duration: 16s;
+        }
+
+        .butterfly:nth-child(5) {
+            animation-delay: -12s;
+            animation-duration: 22s;
+        }
+
+        .butterfly:nth-child(6) {
+            animation-delay: -15s;
+            animation-duration: 14s;
+        }
+/* Reduce butterfly size on mobile */
+            .butterfly {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .butterfly.large {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .butterfly.small {
+                width: 30px;
+                height: 30px;
+            }
+/* Animation keyframes */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply animation to project cards */
+.project-card {
+  /* existing styles here... */
+  opacity: 0;                /* start invisible */
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: var(--delay, 0s); /* delay set per card */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* On hover: */
+.project-card:hover {
+  box-shadow:
+    0 0 25px var(--main-color),
+    0 0 50px var(--main-color);
+  transform: scale(1.05);
+}
+
+
+/* Stagger animation delay for each card */
+.projects-box .project-card:nth-child(1) { --delay: 0.1s; }
+.projects-box .project-card:nth-child(2) { --delay: 0.3s; }
+.projects-box .project-card:nth-child(3) { --delay: 0.5s; }
+.projects-box .project-card:nth-child(4) { --delay: 0.7s; }
+.projects-box .project-card:nth-child(5) { --delay: 0.9s; }
+.projects-box .project-card:nth-child(6) { --delay: 1.1s; }
+
+  </style>
+</head>
+<body>
+<!-- Butterfly Animation Container -->
+    <div class="butterfly-container">
+        <div class="butterfly large">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <!-- Butterfly body -->
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <!-- Left wings -->
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#FF69B4" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#FF1493" opacity="0.8"/>
+                    <!-- Right wings -->
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#FF69B4" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#FF1493" opacity="0.8"/>
+                    <!-- Wing patterns -->
+                    <circle cx="-10" cy="-5" r="3" fill="#FFB6C1"/>
+                    <circle cx="10" cy="-5" r="3" fill="#FFB6C1"/>
+                    <circle cx="-8" cy="5" r="2" fill="#DA70D6"/>
+                    <circle cx="8" cy="5" r="2" fill="#DA70D6"/>
+                    <!-- Antennae -->
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#9370DB" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#4169E1" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#9370DB" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#4169E1" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#E6E6FA"/>
+                    <circle cx="10" cy="-5" r="3" fill="#E6E6FA"/>
+                    <circle cx="-8" cy="5" r="2" fill="#B0C4DE"/>
+                    <circle cx="8" cy="5" r="2" fill="#B0C4DE"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly small">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#FFD700" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#FFA500" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#FFD700" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#FFA500" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#FFFFE0"/>
+                    <circle cx="10" cy="-5" r="3" fill="#FFFFE0"/>
+                    <circle cx="-8" cy="5" r="2" fill="#F0E68C"/>
+                    <circle cx="8" cy="5" r="2" fill="#F0E68C"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly large">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#00CED1" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#20B2AA" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#00CED1" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#20B2AA" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#E0FFFF"/>
+                    <circle cx="10" cy="-5" r="3" fill="#E0FFFF"/>
+                    <circle cx="-8" cy="5" r="2" fill="#AFEEEE"/>
+                    <circle cx="8" cy="5" r="2" fill="#AFEEEE"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#32CD32" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#228B22" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#32CD32" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#228B22" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#F0FFF0"/>
+                    <circle cx="10" cy="-5" r="3" fill="#F0FFF0"/>
+                    <circle cx="-8" cy="5" r="2" fill="#98FB98"/>
+                    <circle cx="8" cy="5" r="2" fill="#98FB98"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="butterfly small">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <ellipse cx="0" cy="0" rx="2" ry="25" fill="#8B4513"/>
+                    <ellipse cx="-15" cy="-10" rx="12" ry="15" fill="#FF6347" opacity="0.8"/>
+                    <ellipse cx="-12" cy="8" rx="8" ry="12" fill="#DC143C" opacity="0.8"/>
+                    <ellipse cx="15" cy="-10" rx="12" ry="15" fill="#FF6347" opacity="0.8"/>
+                    <ellipse cx="12" cy="8" rx="8" ry="12" fill="#DC143C" opacity="0.8"/>
+                    <circle cx="-10" cy="-5" r="3" fill="#FFF5EE"/>
+                    <circle cx="10" cy="-5" r="3" fill="#FFF5EE"/>
+                    <circle cx="-8" cy="5" r="2" fill="#FFB6C1"/>
+                    <circle cx="8" cy="5" r="2" fill="#FFB6C1"/>
+                    <line x1="-2" y1="-20" x2="-5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <line x1="2" y1="-20" x2="5" y2="-28" stroke="#8B4513" stroke-width="1"/>
+                    <circle cx="-5" cy="-28" r="1" fill="#8B4513"/>
+                    <circle cx="5" cy="-28" r="1" fill="#8B4513"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+  <header class="header">
+    <div class="logo">My<span>Portfolio</span></div>
+  </header>
+
+  <section class="projects" id="projects">
+  <h2 class="heading">More Projects</h2>
+  
+  <!-- Start: wrap ALL project cards inside .projects-box -->
+  <div class="projects-box">
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <img src="From Zero to Hero_ How a VPN Can Transform Your Internet Experience.jpg" alt="Project 1" />
+      <h3>Fraud Detector</h3>
+      <p>A simple and effective web application that detects fraudulent transactions...</p>
+      <a href="https://kayungwyn.github.io/fraudDetector/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card">
+      <img src="Social Media Wallpapers - Top Free Social Media Backgrounds - WallpaperAccess.jpg" alt="Project 2" />
+      <h3>CoreVolt Caption Generator</h3>
+      <p>A sophisticated Caption Generator designed to create creative, engaging...</p>
+      <a href="https://kayungwyn.github.io/CoreVolt/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card">
+      <img src="How to make a Resume online_ step by step form filling guide_.jpg" alt="Project 3" />
+      <h3>Resume Generator</h3>
+      <p>An interactive web application that allows users to create professional resumes...</p>
+      <a href="https://kayungwyn.github.io/CVGenerator/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card">
+      <img src="3d rendering of calculator and math symbol on background 3d render illustration cartoon style _ Premium AI-generated image.jpg" alt="Project 4" />
+      <h3>Basic Calculator</h3>
+      <p>This is a simple and responsive calculator web application...</p>
+      <a href="https://kayungwyn.github.io/calculTOR/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="project-card">
+      <img src="Download Quiz Time Neon Signs Style Text Vector for free.jpg" alt="Project 5" />
+      <h3>Project Five</h3>
+      <p>Put your knowledge to the test! This quiz features 20 multiple-choice questions...</p>
+      <a href="https://kayungwyn.github.io/quiz/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 6 -->
+    <div class="project-card">
+      <img src="Natural Minimalist Aesthetic Color Gradient.jpg" alt="Project 6" />
+      <h3>Color Palette Generator</h3>
+      <p>Effortlessly create stunning color combinations with our Color Palette Generator...</p>
+      <a href="https://kayungwyn.github.io/colorpalette/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 7 -->
+    <div class="project-card">
+      <img src="33d7ef04d6c748274f89fc46eb556c14.jpg" alt="Project 7" />
+      <h3>Online Clothing Store</h3>
+      <p>Discover your style with our trendy and affordable fashion. Shop the latest collections for women</p>
+      <a href="https://kayungwyn.github.io/OnlineClothingStore/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 8 -->
+    <div class="project-card">
+      <img src="be8d50d17f266876226b0a82748b7390.jpg" alt="Project 8" />
+      <h3>Invoice Generator</h3>
+      <p>Create professional invoices quickly and easily. Customize, save, and send invoices in just a few clicks—perfect for freelancers, small businesses, and entrepreneurs</p>
+      <a href="https://kayungwyn.github.io/invoiceGen/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 9 -->
+    <div class="project-card">
+      <img src="6d80a97b7bad098b82e1d90763e01baf.jpg" alt="Project 9" />
+      <h3>Tour Guide Explorer</h3>
+      <p>Explore stunning 360° tours and immersive experiences from Cape Town</p>
+      <a href=" https://kayungwyn.github.io/TourViewerCpt/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 10 -->
+    <div class="project-card">
+      <img src="4707bd41a4fbfd65735b1fa7c65be8d6.jpg" alt="Project 10" />
+      <h3>Salon Booking System</h3>
+      <p>Easily schedule your salon appointments online with our simple and convenient booking system. Manage your visits, staff, and services—all in one place</p>
+      <a href=" https://kayungwyn.github.io/SalonBookingSystem/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 11 -->
+    <div class="project-card">
+      <img src="df9617e042f1fdea04b5aeb160904b4f.jpg" alt="Project 11" />
+      <h3>Rock, Paper, Scissors Game</h3>
+      <p>Challenge yourself or a friend in this classic game of Rock, Paper, Scissors! Quick, fun, and easy to play anytime, anywhere — may the best hand win</p>
+      <a href="https://kayungwyn.github.io/rockPaperScissorGame/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+    <!-- Project 11 -->
+    <div class="project-card">
+      <img src="df9c3322fcfb36e421b427d18a3aa0fa.jpg" alt="Project 11" />
+      <h3>Restaurant Website</h3>
+      <p>Whether you're joining us for a casual lunch, a romantic dinner, or a special celebration, our warm and inviting atmosphere provides the perfect setting</p>
+      <a href=" https://kayungwyn.github.io/RestwEB/" class="btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+    </div>
+
+  
+
+    
+
+
+
+    <div class="more-projects-btn">
+      <a href="index.html" class="btn">Back to Home</a>
+    </div>
+  </section>
+
+</body>
+</html>
